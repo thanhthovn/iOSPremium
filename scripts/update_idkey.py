@@ -14,7 +14,8 @@ from urllib.request import Request, urlopen
 
 
 CATALOG = Path(__file__).resolve().parents[1] / "idkey.tsv"
-HEADER = ["name", "id", "url"]
+HEADER = ["id", "name", "url"]
+LEGACY_HEADER = ["name", "id", "url"]
 LAST_ID = 512
 PAGE_PREFIX_LIMIT = 256 * 1024
 REQUEST_INTERVAL = 1
@@ -92,22 +93,27 @@ def fetch_channel_name(channel_id):
 def read_catalog(path):
     with path.open(encoding="utf-8-sig", newline="") as source:
         rows = csv.reader(source, delimiter="\t", strict=True)
-        if next(rows, None) != HEADER:
-            raise ValueError("idkey.tsv must have the header name, id, url.")
+        header = next(rows, None)
+        if header not in (HEADER, LEGACY_HEADER):
+            raise ValueError("idkey.tsv must have id, name, and url columns.")
+        id_column = header.index("id")
+        name_column = header.index("name")
+        url_column = header.index("url")
         channels = {}
         for row in rows:
             if not row:
                 continue
             if len(row) != 3:
                 raise ValueError(f"Invalid idkey.tsv row {rows.line_num}.")
-            name, channel_id, url = row
+            channel_id, name, url = row[id_column], row[name_column], row[url_column]
             if not name.strip() or not channel_id.isascii() or not channel_id.isdecimal():
                 raise ValueError(f"Invalid name or ID in idkey.tsv row {rows.line_num}.")
             number = int(channel_id)
             if number <= 0 or channel_id != str(number) or number in channels or url != channel_url(number):
                 raise ValueError(f"Invalid or duplicate ID/URL in idkey.tsv row {rows.line_num}.")
             channels[number] = name
-    return channels
+    needs_reformat = header != HEADER or list(channels) != sorted(channels)
+    return channels, needs_reformat
 
 
 def scan_channels(first_id, last_id):
@@ -165,8 +171,8 @@ def write_catalog(path, channels):
         with temporary.open("w", encoding="utf-8", newline="") as output:
             writer = csv.writer(output, delimiter="\t")
             writer.writerow(HEADER)
-            for channel_id, name in sorted(channels.items(), key=lambda row: (row[1].casefold(), row[0])):
-                writer.writerow([name, channel_id, channel_url(channel_id)])
+            for channel_id, name in sorted(channels.items()):
+                writer.writerow([channel_id, name, channel_url(channel_id)])
         temporary.replace(path)
     finally:
         temporary.unlink(missing_ok=True)
@@ -181,13 +187,13 @@ def main():
     if not 1 <= args.first_id <= args.last_id <= LAST_ID:
         parser.error(f"IDs must satisfy 1 <= first-id <= last-id <= {LAST_ID}.")
     try:
-        existing = read_catalog(CATALOG)
+        existing, needs_reformat = read_catalog(CATALOG)
         found = scan_channels(args.first_id, args.last_id)
         updated = merge_catalog(existing, found)
         added = updated.keys() - existing.keys()
         renamed = sum(existing[channel_id] != updated[channel_id] for channel_id in existing.keys() & updated.keys())
         print(f"Catalog: {len(updated)} channels, {len(added)} added, {renamed} renamed.")
-        if updated != existing and not args.dry_run:
+        if (updated != existing or needs_reformat) and not args.dry_run:
             write_catalog(CATALOG, updated)
     except (csv.Error, UnicodeError, OSError, ValueError, RuntimeError) as error:
         parser.exit(1, f"{error}\n")
