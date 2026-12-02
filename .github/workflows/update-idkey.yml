@@ -1,0 +1,46 @@
+name: Cập nhật idkey.tsv
+
+on:
+  schedule:
+    - cron: '0 23 * * *'
+      timezone: Asia/Ho_Chi_Minh
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: 'Thử đọc ID 1–4 mà không cập nhật tệp'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-idkey
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Thử đọc tên kênh
+        if: ${{ inputs.preview }}
+        run: python scripts/update_idkey.py --first-id 1 --last-id 4 --dry-run
+      - name: Quét TV360 và cập nhật idkey.tsv
+        if: ${{ !inputs.preview }}
+        run: |
+          python scripts/update_idkey.py
+          if git diff --quiet -- idkey.tsv; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- idkey.tsv
+          git commit -m 'Update TV360 channel catalog'
+          git pull --rebase origin main
+          git push origin HEAD:main
