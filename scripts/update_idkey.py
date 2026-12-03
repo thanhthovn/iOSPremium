@@ -2,8 +2,10 @@
 
 import argparse
 import csv
+import re
 import sys
 import time
+from collections import Counter, defaultdict
 from dataclasses import dataclass, replace
 from html.parser import HTMLParser
 from pathlib import Path
@@ -14,8 +16,9 @@ from urllib.request import Request, urlopen
 
 
 CATALOG = Path(__file__).resolve().parents[1] / "idkey.tsv"
-HEADER = ["id", "name", "url360", "urlvtv", "urllocal", "urlhash"]
-LEGACY_HEADERS = (["id", "name", "url"], ["name", "id", "url"])
+HEADER = ["name", "url360", "urlvtv", "urllocal", "urlhash"]
+LEGACY_HEADERS = (["id", *HEADER], ["id", "name", "url"], ["name", "id", "url"])
+TV360_URL = re.compile(r"https://tv360\.vn/tv/([1-9][0-9]*)\?ch=\1")
 LAST_ID = 512
 PAGE_PREFIX_LIMIT = 256 * 1024
 REQUEST_INTERVAL = 1
@@ -32,6 +35,16 @@ class Channel:
 
 def channel_url(channel_id):
     return f"https://tv360.vn/tv/{channel_id}?ch={channel_id}"
+
+
+def channel_id_from_url(url):
+    match = TV360_URL.fullmatch(url.strip())
+    return int(match[1]) if match else None
+
+
+def channel_order(channel):
+    channel_id = channel_id_from_url(channel.url360)
+    return channel_id is None, channel_id or 0
 
 
 def channel_link(page, href):
@@ -105,27 +118,34 @@ def read_catalog(path):
         header = next(rows, None)
         if header != HEADER and header not in LEGACY_HEADERS:
             raise ValueError("idkey.tsv requires these columns in order " + ", ".join(HEADER) + ".")
-        channels = {}
+        channels = []
+        legacy_ids = set()
         for row in rows:
             if not any(cell.strip() for cell in row):
                 continue
             if len(row) != len(header):
                 raise ValueError(f"Invalid idkey.tsv row {rows.line_num}.")
             values = dict(zip(header, row))
-            channel_id, name = values["id"], values["name"]
-            if not name.strip() or not channel_id.isascii() or not channel_id.isdecimal():
-                raise ValueError(f"Invalid name or ID in idkey.tsv row {rows.line_num}.")
-            number = int(channel_id)
-            if number <= 0 or channel_id != str(number) or number in channels:
-                raise ValueError(f"Invalid or duplicate ID in idkey.tsv row {rows.line_num}.")
-            channels[number] = Channel(
+            name = values["name"]
+            if not name.strip():
+                raise ValueError(f"Missing name in idkey.tsv row {rows.line_num}.")
+            url360 = values.get("url360", values.get("url", ""))
+            if "id" in values:
+                legacy_id = values["id"]
+                if not re.fullmatch(r"[1-9][0-9]*", legacy_id) or legacy_id in legacy_ids:
+                    raise ValueError(f"Invalid or duplicate ID in idkey.tsv row {rows.line_num}.")
+                url_id = channel_id_from_url(url360)
+                if url_id is not None and url_id != int(legacy_id):
+                    raise ValueError(f"URL and ID disagree in idkey.tsv row {rows.line_num}.")
+                legacy_ids.add(legacy_id)
+            channels.append(Channel(
                 name,
-                values.get("url360", values.get("url", "")),
+                url360,
                 values.get("urlvtv", ""),
                 values.get("urllocal", ""),
                 values.get("urlhash", ""),
-            )
-    needs_reformat = header != HEADER or list(channels) != sorted(channels)
+            ))
+    needs_reformat = header != HEADER or channels != sorted(channels, key=channel_order)
     return channels, needs_reformat
 
 
@@ -162,18 +182,32 @@ def merge_catalog(existing, found):
     def name_key(name):
         return normalize("NFC", " ".join(name.split())).casefold()
 
-    updated = existing.copy()
-    names = {name_key(channel.name) for channel in existing.values()}
+    ids_by_name = defaultdict(list)
     for channel_id, name in sorted(found.items()):
-        url = channel_url(channel_id)
-        if channel_id in existing:
-            updated[channel_id] = replace(existing[channel_id], url360=url)
-            continue
+        ids_by_name[name_key(name)].append(channel_id)
+
+    existing_names = Counter(name_key(channel.name) for channel in existing)
+    used_ids = {channel_id_from_url(channel.url360) for channel in existing}
+    updated = []
+    for channel in existing:
+        channel_id = channel_id_from_url(channel.url360)
+        if channel_id is None:
+            key = name_key(channel.name)
+            matches = ids_by_name.get(key, [])
+            if existing_names[key] == 1 and len(matches) == 1 and matches[0] not in used_ids:
+                channel_id = matches[0]
+                used_ids.add(channel_id)
+        if channel_id in found:
+            channel = replace(channel, url360=channel_url(channel_id))
+        updated.append(channel)
+
+    names = set(existing_names)
+    for channel_id, name in sorted(found.items()):
         key = name_key(name)
-        if key in names:
+        if channel_id in used_ids or key in names:
             continue
         names.add(key)
-        updated[channel_id] = Channel(name, url)
+        updated.append(Channel(name, channel_url(channel_id)))
     return updated
 
 
@@ -183,9 +217,9 @@ def write_catalog(path, channels):
         with temporary.open("w", encoding="utf-8", newline="") as output:
             writer = csv.writer(output, delimiter="\t")
             writer.writerow(HEADER)
-            for channel_id, channel in sorted(channels.items()):
+            for channel in sorted(channels, key=channel_order):
                 writer.writerow([
-                    channel_id, channel.name, channel.url360, channel.urlvtv,
+                    channel.name, channel.url360, channel.urlvtv,
                     channel.urllocal, channel.urlhash,
                 ])
         temporary.replace(path)
@@ -205,12 +239,9 @@ def main():
         existing, needs_reformat = read_catalog(CATALOG)
         found = scan_channels(args.first_id, args.last_id)
         updated = merge_catalog(existing, found)
-        added = updated.keys() - existing.keys()
-        refreshed = sum(
-            existing[channel_id].url360 != updated[channel_id].url360
-            for channel_id in existing.keys() & updated.keys()
-        )
-        print(f"Catalog: {len(updated)} channels, {len(added)} added, {refreshed} TV360 URLs updated.")
+        added = len(updated) - len(existing)
+        refreshed = sum(old.url360 != new.url360 for old, new in zip(existing, updated))
+        print(f"Catalog: {len(updated)} channels, {added} added, {refreshed} TV360 URLs updated.")
         if (updated != existing or needs_reformat) and not args.dry_run:
             write_catalog(CATALOG, updated)
     except (csv.Error, UnicodeError, OSError, ValueError, RuntimeError) as error:
