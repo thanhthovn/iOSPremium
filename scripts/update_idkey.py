@@ -23,11 +23,13 @@ else:
 
 CATALOG = Path(__file__).resolve().parents[1] / "idkey.tsv"
 PLAYLIST = CATALOG.with_name("TVThanhTho.m3u")
-URL_COLUMNS = ["url360", "urlvtv", "urllocal", "urlhash"]
+URL_COLUMNS = ["url360", "urlfpt", "urlvtv", "urllocal", "urlhash"]
+LEGACY_URL_COLUMNS = ["url360", "urlvtv", "urllocal", "urlhash"]
 HEADER = ["name", "tvg-id", *URL_COLUMNS]
 LEGACY_HEADERS = (
-    ["name", *URL_COLUMNS],
-    ["id", "name", *URL_COLUMNS],
+    ["name", "tvg-id", *LEGACY_URL_COLUMNS],
+    ["name", *LEGACY_URL_COLUMNS],
+    ["id", "name", *LEGACY_URL_COLUMNS],
     ["id", "name", "url"],
     ["name", "id", "url"],
 )
@@ -55,6 +57,7 @@ class Channel:
     urllocal: str = ""
     urlhash: str = ""
     tvg_id: str = ""
+    urlfpt: str = ""
 
 
 def channel_url(channel_id):
@@ -165,6 +168,7 @@ def read_catalog(path):
                 values.get("urllocal", ""),
                 values.get("urlhash", ""),
                 tvg_id=tvg_id,
+                urlfpt=values.get("urlfpt", ""),
             ))
     return channels, header != HEADER
 
@@ -321,8 +325,8 @@ def write_catalog(path, channels):
             writer.writerow(HEADER)
             for channel in channels:
                 writer.writerow([
-                    channel.name, channel.tvg_id, channel.url360, channel.urlvtv,
-                    channel.urllocal, channel.urlhash,
+                    channel.name, channel.tvg_id, channel.url360, channel.urlfpt,
+                    channel.urlvtv, channel.urllocal, channel.urlhash,
                 ])
         temporary.replace(path)
     finally:
