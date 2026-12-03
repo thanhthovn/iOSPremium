@@ -42,11 +42,6 @@ def channel_id_from_url(url):
     return int(match[1]) if match else None
 
 
-def channel_order(channel):
-    channel_id = channel_id_from_url(channel.url360)
-    return channel_id is None, channel_id or 0
-
-
 def channel_link(page, href):
     if not href:
         return None, {}
@@ -145,8 +140,7 @@ def read_catalog(path):
                 values.get("urllocal", ""),
                 values.get("urlhash", ""),
             ))
-    needs_reformat = header != HEADER or channels != sorted(channels, key=channel_order)
-    return channels, needs_reformat
+    return channels, header != HEADER
 
 
 def scan_channels(first_id, last_id):
@@ -183,7 +177,7 @@ def merge_catalog(existing, found):
         return normalize("NFC", " ".join(name.split())).casefold()
 
     ids_by_name = defaultdict(list)
-    for channel_id, name in sorted(found.items()):
+    for channel_id, name in found.items():
         ids_by_name[name_key(name)].append(channel_id)
 
     existing_names = Counter(name_key(channel.name) for channel in existing)
@@ -202,7 +196,7 @@ def merge_catalog(existing, found):
         updated.append(channel)
 
     names = set(existing_names)
-    for channel_id, name in sorted(found.items()):
+    for channel_id, name in found.items():
         key = name_key(name)
         if channel_id in used_ids or key in names:
             continue
@@ -217,7 +211,7 @@ def write_catalog(path, channels):
         with temporary.open("w", encoding="utf-8", newline="") as output:
             writer = csv.writer(output, delimiter="\t")
             writer.writerow(HEADER)
-            for channel in sorted(channels, key=channel_order):
+            for channel in channels:
                 writer.writerow([
                     channel.name, channel.url360, channel.urlvtv,
                     channel.urllocal, channel.urlhash,
