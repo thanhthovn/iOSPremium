@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
 from html.parser import HTMLParser
 from pathlib import Path
-from unicodedata import normalize
+from unicodedata import combining, normalize
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urljoin, urlsplit
 from urllib.request import Request, urlopen
@@ -22,6 +22,7 @@ else:
 
 
 CATALOG = Path(__file__).resolve().parents[1] / "idkey.tsv"
+PLAYLIST = CATALOG.with_name("TVThanhTho.m3u")
 URL_COLUMNS = ["url360", "urlvtv", "urllocal", "urlhash"]
 HEADER = ["name", "tvg-id", *URL_COLUMNS]
 LEGACY_HEADERS = (
@@ -31,6 +32,13 @@ LEGACY_HEADERS = (
     ["name", "id", "url"],
 )
 TV360_URL = re.compile(r"https://tv360\.vn/tv/([1-9][0-9]*)\?ch=\1")
+EXTINF = re.compile(r'#EXTINF:((?:[^",]|"[^"]*")*),(.*)')
+TVG_ID = re.compile(r'(?<!\S)tvg-id\s*=\s*(?:"([^"]*)"|([^\s"]+))', re.IGNORECASE)
+VTVGO_NAME_ALIASES = {
+    "congannhandan": "antv",
+    "quocphongvietnam": "qpvn",
+    "daiptthtinhthuathienhue": "hue",
+}
 LAST_ID = 512
 PAGE_PREFIX_LIMIT = 256 * 1024
 REQUEST_INTERVAL = 1
@@ -191,37 +199,91 @@ def scan_channels(first_id, last_id, fetch_name, provider):
     return found
 
 
-def merge_catalog(existing, found, *, column="url360", page_url=channel_url, id_from_url=channel_id_from_url):
+def identity_name(name):
+    folded = normalize("NFD", name.casefold()).replace("đ", "d")
+    plain = "".join(character for character in folded if not combining(character)).strip()
+    plain = re.sub(r"^(?:kenh\s+)?truyen\s+hinh\s+", "", plain)
+    plain = re.sub(r"\s+(?:hd|sd|fhd|uhd)$", "", plain)
+    compact = "".join(character for character in plain if character.isalnum())
+    return VTVGO_NAME_ALIASES.get(compact, compact)
+
+
+def normalize_tvg_id(value):
+    return value.strip().lstrip("#").casefold()
+
+
+def tvg_ids_by_name(channels, playlist):
+    identities = defaultdict(set)
+
+    def add(name, code):
+        code = normalize_tvg_id(code)
+        if code:
+            identities[identity_name(name)].add(code)
+            identities[identity_name(code.removesuffix("hd"))].add(code)
+
+    for row in channels:
+        add(row.name, row.tvg_id)
+    for line in playlist.splitlines():
+        entry = EXTINF.fullmatch(line)
+        if entry and (code := TVG_ID.search(entry[1])):
+            add(entry[2], code[1] if code[1] is not None else code[2])
+    return {name: next(iter(codes)) for name, codes in identities.items() if name and len(codes) == 1}
+
+
+def merge_catalog(existing, found, *, column="url360", page_url=channel_url, id_from_url=channel_id_from_url,
+                  identities=None):
     def name_key(name):
-        return normalize("NFC", " ".join(name.split())).casefold()
+        return ("name", normalize("NFC", " ".join(name.split())).casefold())
 
-    ids_by_name = defaultdict(list)
+    declared_codes = {normalize_tvg_id(channel.tvg_id) for channel in existing}
+
+    def found_key(name):
+        code = identities.get(identity_name(name)) if identities is not None else None
+        return ("tvg-id", code) if code else name_key(name)
+
+    def existing_key(channel):
+        if identities is not None:
+            code = normalize_tvg_id(channel.tvg_id)
+            if code:
+                return ("tvg-id", code)
+            inferred = found_key(channel.name)
+            if inferred[0] == "tvg-id" and inferred[1] not in declared_codes:
+                return inferred
+        return name_key(channel.name)
+
+    ids_by_key = defaultdict(list)
     for channel_id, name in found.items():
-        ids_by_name[name_key(name)].append(channel_id)
+        ids_by_key[found_key(name)].append(channel_id)
 
-    existing_names = Counter(name_key(channel.name) for channel in existing)
+    existing_keys = Counter(existing_key(channel) for channel in existing)
     used_ids = {id_from_url(getattr(channel, column)) for channel in existing}
     updated = []
     for channel in existing:
         current_url = getattr(channel, column)
         channel_id = id_from_url(current_url)
         if channel_id is None and (column == "url360" or not current_url.strip()):
-            key = name_key(channel.name)
-            matches = ids_by_name.get(key, [])
-            if existing_names[key] == 1 and len(matches) == 1 and matches[0] not in used_ids:
+            key = existing_key(channel)
+            matches = ids_by_key.get(key, [])
+            if existing_keys[key] == 1 and len(matches) == 1 and matches[0] not in used_ids:
                 channel_id = matches[0]
                 used_ids.add(channel_id)
         if channel_id in found:
             channel = replace(channel, **{column: page_url(channel_id)})
         updated.append(channel)
 
-    names = set(existing_names)
+    names = {name_key(channel.name) for channel in existing}
+    keys = set(existing_keys)
     for channel_id, name in found.items():
-        key = name_key(name)
-        if channel_id in used_ids or key in names:
+        key = found_key(name)
+        label = name_key(name)
+        if channel_id in used_ids or key in keys or label in names:
             continue
-        names.add(key)
-        updated.append(replace(Channel(name, ""), **{column: page_url(channel_id)}))
+        if key[0] == "tvg-id" and len(ids_by_key[key]) != 1:
+            continue
+        names.add(label)
+        keys.add(key)
+        tvg_id = key[1] if key[0] == "tvg-id" else ""
+        updated.append(replace(Channel(name, "", tvg_id=tvg_id), **{column: page_url(channel_id)}))
     return updated
 
 
@@ -273,10 +335,12 @@ def main():
         if not found:
             return 1
         updated = merge_catalog(existing, found.get("TV360", {}))
-        updated = merge_catalog(
-            updated, found.get("VTVgo", {}), column="urlvtv",
-            page_url=vtvgo.channel_url, id_from_url=vtvgo.channel_id_from_url,
-        )
+        if "VTVgo" in found:
+            identities = tvg_ids_by_name(updated, PLAYLIST.read_text(encoding="utf-8-sig"))
+            updated = merge_catalog(
+                updated, found["VTVgo"], column="urlvtv", page_url=vtvgo.channel_url,
+                id_from_url=vtvgo.channel_id_from_url, identities=identities,
+            )
         added = len(updated) - len(existing)
         refreshed360 = sum(old.url360 != new.url360 for old, new in zip(existing, updated))
         refreshed_vtv = sum(old.urlvtv != new.urlvtv for old, new in zip(existing, updated))

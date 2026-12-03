@@ -10,8 +10,8 @@ VTV9	vtv9hd	https://tv360.vn/tv/8?ch=8	https://vtvgo.vn/channel/39
 VTV10	vtv10hd	https://tv360.vn/tv/98?ch=98	https://vtvgo.vn/channel/6		
 VTV5 Tây Nam Bộ	vtv5hdtnb	https://tv360.vn/tv/157?ch=157	https://vtvgo.vn/channel/7		
 VTV5 Tây Nguyên	vtv5hdtn	https://tv360.vn/tv/207?ch=207	https://vtvgo.vn/channel/163		
-ANTV	antvhd	https://tv360.vn/tv/20?ch=20			
-QPVN HD	qpvnhd	https://tv360.vn/tv/19?ch=19			
+ANTV	antvhd	https://tv360.vn/tv/20?ch=20	https://vtvgo.vn/channel/89		
+QPVN HD	qpvnhd	https://tv360.vn/tv/19?ch=19	https://vtvgo.vn/channel/103		
 HTV7 HD	htv7hd	https://tv360.vn/tv/193?ch=193			
 HTV9 HD	htv9hd	https://tv360.vn/tv/194?ch=194			
 Lâm Đồng 2	lamdong2	https://tv360.vn/tv/45?ch=45			
@@ -27,46 +27,46 @@ HTV2	htv2hd	https://tv360.vn/tv/191?ch=191
 HTV3	htv3	https://tv360.vn/tv/192?ch=192			
 HTV4	htv4	https://tv360.vn/tv/9?ch=9			
 HTV Thể Thao	htvthethaohd	https://tv360.vn/tv/195?ch=195			
-Cần Thơ 1	cantho1	https://tv360.vn/tv/47?ch=47			
-Cần Thơ 2	cantho2	https://tv360.vn/tv/61?ch=61			
+Cần Thơ 1	cantho1	https://tv360.vn/tv/47?ch=47	https://vtvgo.vn/channel/243		
+Cần Thơ 2	cantho2	https://tv360.vn/tv/61?ch=61	https://vtvgo.vn/channel/244		
 Cần Thơ 3	cantho3	https://tv360.vn/tv/84?ch=84			
-Hà Nội 1	hanoi1	https://tv360.vn/tv/33?ch=33			
-Hà Nội 2	hanoi2	https://tv360.vn/tv/34?ch=34			
-Hải Phòng	haiphong	https://tv360.vn/tv/60?ch=60			
-Hải Phòng 3	haiphong3	https://tv360.vn/tv/59?ch=59			
-Đồng Nai 1	dongnai1	https://tv360.vn/tv/53?ch=53			
-Huế	hue	https://tv360.vn/tv/63?ch=63			
-Đà Nẵng 1	danang1	https://tv360.vn/tv/49?ch=49			
+Hà Nội 1	hanoi1	https://tv360.vn/tv/33?ch=33	https://vtvgo.vn/channel/111		
+Hà Nội 2	hanoi2	https://tv360.vn/tv/34?ch=34	https://vtvgo.vn/channel/17		
+Hải Phòng	haiphong	https://tv360.vn/tv/60?ch=60	https://vtvgo.vn/channel/444		
+Hải Phòng 3	haiphong3	https://tv360.vn/tv/59?ch=59	https://vtvgo.vn/channel/143		
+Đồng Nai 1	dongnai1	https://tv360.vn/tv/53?ch=53	https://vtvgo.vn/channel/234		
+Huế	hue	https://tv360.vn/tv/63?ch=63	https://vtvgo.vn/channel/127		
+Đà Nẵng 1	danang1	https://tv360.vn/tv/49?ch=49	https://vtvgo.vn/channel/175		
 Đà Nẵng 2	danang2	https://tv360.vn/tv/80?ch=80			
 Cao Bằng	caobang	https://tv360.vn/tv/48?ch=48			
-Hà Tĩnh	hatinh	https://tv360.vn/tv/58?ch=58			
-Nghệ An	nghean	https://tv360.vn/tv/74?ch=74			
-Thanh Hóa	thanhhoa	https://tv360.vn/tv/89?ch=89			
-Quảng Ninh 1	quangninh1	https://tv360.vn/tv/82?ch=82			
-Quảng Ninh 3	quangninh3	https://tv360.vn/tv/134?ch=134			
-Lạng Sơn	langson	https://tv360.vn/tv/70?ch=70			
-Sơn La	sonla	https://tv360.vn/tv/85?ch=85			
-Điện Biên	dienbien	https://tv360.vn/tv/52?ch=52			
-Lai Châu	laichau	https://tv360.vn/tv/68?ch=68			
+Hà Tĩnh	hatinh	https://tv360.vn/tv/58?ch=58	https://vtvgo.vn/channel/333		
+Nghệ An	nghean	https://tv360.vn/tv/74?ch=74	https://vtvgo.vn/channel/121		
+Thanh Hóa	thanhhoa	https://tv360.vn/tv/89?ch=89	https://vtvgo.vn/channel/181		
+Quảng Ninh 1	quangninh1	https://tv360.vn/tv/82?ch=82	https://vtvgo.vn/channel/119		
+Quảng Ninh 3	quangninh3	https://tv360.vn/tv/134?ch=134	https://vtvgo.vn/channel/120		
+Lạng Sơn	langson	https://tv360.vn/tv/70?ch=70	https://vtvgo.vn/channel/321		
+Sơn La	sonla	https://tv360.vn/tv/85?ch=85	https://vtvgo.vn/channel/254		
+Điện Biên	dienbien	https://tv360.vn/tv/52?ch=52	https://vtvgo.vn/channel/230		
+Lai Châu	laichau	https://tv360.vn/tv/68?ch=68	https://vtvgo.vn/channel/228		
 An Giang 1	angiang1	https://tv360.vn/tv/66?ch=66			
 An Giang 2	angiang2	https://tv360.vn/tv/35?ch=35			
-Cà Mau	camau	https://tv360.vn/tv/46?ch=46			
-Đồng Tháp 1	dongthap1	https://tv360.vn/tv/54?ch=54			
+Cà Mau	camau	https://tv360.vn/tv/46?ch=46	https://vtvgo.vn/channel/218		
+Đồng Tháp 1	dongthap1	https://tv360.vn/tv/54?ch=54	https://vtvgo.vn/channel/133		
 Đồng Tháp 2	dongthap2	https://tv360.vn/tv/90?ch=90			
-Tây Ninh 1	tayninh1	https://tv360.vn/tv/72?ch=72			
-Đắk Lắk	daklak	https://tv360.vn/tv/51?ch=51			
-Khánh Hòa	khanhhoa	https://tv360.vn/tv/65?ch=65			
+Tây Ninh 1	tayninh1	https://tv360.vn/tv/72?ch=72	https://vtvgo.vn/channel/255		
+Đắk Lắk	daklak	https://tv360.vn/tv/51?ch=51	https://vtvgo.vn/channel/221		
+Khánh Hòa	khanhhoa	https://tv360.vn/tv/65?ch=65	https://vtvgo.vn/channel/125		
 Khánh Hòa 1	khanhhoa1	https://tv360.vn/tv/76?ch=76			
-Gia Lai	gialai	https://tv360.vn/tv/55?ch=55			
+Gia Lai	gialai	https://tv360.vn/tv/55?ch=55	https://vtvgo.vn/channel/223		
 Quảng Ngãi	quangngai	https://tv360.vn/tv/81?ch=81			
-Quảng Trị	quangtri	https://tv360.vn/tv/83?ch=83			
-Ninh Bình	ninhbinh	https://tv360.vn/tv/75?ch=75			
-Hưng Yên	hungyen	https://tv360.vn/tv/64?ch=64			
-Bắc Ninh	bacninh	https://tv360.vn/tv/39?ch=39			
-Phú Thọ	phutho	https://tv360.vn/tv/77?ch=77			
-Thái Nguyên	thainguyen	https://tv360.vn/tv/88?ch=88			
-Lào Cai	laocai	https://tv360.vn/tv/71?ch=71			
-Tuyên Quang	tuyenquang	https://tv360.vn/tv/92?ch=92			
+Quảng Trị	quangtri	https://tv360.vn/tv/83?ch=83	https://vtvgo.vn/channel/236		
+Ninh Bình	ninhbinh	https://tv360.vn/tv/75?ch=75	https://vtvgo.vn/channel/183		
+Hưng Yên	hungyen	https://tv360.vn/tv/64?ch=64	https://vtvgo.vn/channel/185		
+Bắc Ninh	bacninh	https://tv360.vn/tv/39?ch=39	https://vtvgo.vn/channel/219		
+Phú Thọ	phutho	https://tv360.vn/tv/77?ch=77	https://vtvgo.vn/channel/229		
+Thái Nguyên	thainguyen	https://tv360.vn/tv/88?ch=88	https://vtvgo.vn/channel/238		
+Lào Cai	laocai	https://tv360.vn/tv/71?ch=71	https://vtvgo.vn/channel/247		
+Tuyên Quang	tuyenquang	https://tv360.vn/tv/92?ch=92	https://vtvgo.vn/channel/235		
 HTVC+ Channel B	htvcplushd	https://tv360.vn/tv/132?ch=132			
 HTVC thuần việt	htvcthuanviet	https://tv360.vn/tv/13?ch=13			
 HTVC gia đình	htvcgiadinhhd	https://tv360.vn/tv/11?ch=11			
@@ -117,48 +117,13 @@ Outdoor HD		https://tv360.vn/tv/216?ch=216
 DreamWorks		https://tv360.vn/tv/235?ch=235			
 Bloomberg		https://tv360.vn/tv/237?ch=237			
 Cinemax		https://tv360.vn/tv/239?ch=239			
-Đồng Nai 2		https://tv360.vn/tv/255?ch=255			
+Đồng Nai 2	dongnai2	https://tv360.vn/tv/255?ch=255	https://vtvgo.vn/channel/145		
 HBO		https://tv360.vn/tv/271?ch=271			
 Warner TV		https://tv360.vn/tv/273?ch=273			
 CNN		https://tv360.vn/tv/275?ch=275			
 AXN		https://tv360.vn/tv/281?ch=281			
 ABC Australia		https://tv360.vn/tv/283?ch=283			
-VTV6			https://vtvgo.vn/channel/13		
-Truyền hình Hà Nội 2			https://vtvgo.vn/channel/17		
-Truyền hình Công an Nhân dân			https://vtvgo.vn/channel/89		
-Truyền hình Quốc phòng Việt Nam			https://vtvgo.vn/channel/103		
-Truyền hình Hà Nội 1			https://vtvgo.vn/channel/111		
-Truyền hình Quảng Ninh 1			https://vtvgo.vn/channel/119		
-Truyền hình Quảng Ninh 3			https://vtvgo.vn/channel/120		
-Truyền hình Nghệ An			https://vtvgo.vn/channel/121		
-Truyền hình Khánh Hòa			https://vtvgo.vn/channel/125		
-Đài PTTH tỉnh Thừa Thiên Huế			https://vtvgo.vn/channel/127		
-Truyền hình Đồng Tháp 1			https://vtvgo.vn/channel/133		
-Truyền hình Hải Phòng 3			https://vtvgo.vn/channel/143		
-Truyền hình Đồng Nai 2			https://vtvgo.vn/channel/145		
-Truyền hình Đà Nẵng 1			https://vtvgo.vn/channel/175		
-Truyền hình Thanh Hóa			https://vtvgo.vn/channel/181		
-Truyền hình Ninh Bình			https://vtvgo.vn/channel/183		
-Truyền hình Hưng Yên			https://vtvgo.vn/channel/185		
-Truyền hình Cà Mau			https://vtvgo.vn/channel/218		
-Truyền hình Bắc Ninh			https://vtvgo.vn/channel/219		
-Truyền hình Đắk Lắk			https://vtvgo.vn/channel/221		
+VTV6	vtv6hd		https://vtvgo.vn/channel/13		
 Truyền hình Tây Ninh 2			https://vtvgo.vn/channel/222		
-Truyền hình Gia Lai			https://vtvgo.vn/channel/223		
 Truyền hình Lâm Đồng			https://vtvgo.vn/channel/224		
-Truyền hình Lai Châu			https://vtvgo.vn/channel/228		
-Truyền hình Phú Thọ			https://vtvgo.vn/channel/229		
-Truyền hình Điện Biên			https://vtvgo.vn/channel/230		
 Truyền hình An Giang			https://vtvgo.vn/channel/231		
-Truyền hình Đồng Nai 1			https://vtvgo.vn/channel/234		
-Truyền hình Tuyên Quang			https://vtvgo.vn/channel/235		
-Truyền hình Quảng Trị			https://vtvgo.vn/channel/236		
-Truyền hình Thái Nguyên			https://vtvgo.vn/channel/238		
-Truyền hình Cần Thơ 1			https://vtvgo.vn/channel/243		
-Truyền hình Cần Thơ 2			https://vtvgo.vn/channel/244		
-Truyền hình Lào Cai			https://vtvgo.vn/channel/247		
-Truyền hình Sơn La			https://vtvgo.vn/channel/254		
-Truyền hình Tây Ninh 1			https://vtvgo.vn/channel/255		
-Truyền hình Lạng Sơn			https://vtvgo.vn/channel/321		
-Truyền hình Hà Tĩnh			https://vtvgo.vn/channel/333		
-Truyền hình Hải Phòng			https://vtvgo.vn/channel/444		
