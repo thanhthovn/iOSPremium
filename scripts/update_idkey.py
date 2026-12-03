@@ -16,8 +16,14 @@ from urllib.request import Request, urlopen
 
 
 CATALOG = Path(__file__).resolve().parents[1] / "idkey.tsv"
-HEADER = ["name", "url360", "urlvtv", "urllocal", "urlhash"]
-LEGACY_HEADERS = (["id", *HEADER], ["id", "name", "url"], ["name", "id", "url"])
+URL_COLUMNS = ["url360", "urlvtv", "urllocal", "urlhash"]
+HEADER = ["name", "tvg-id", *URL_COLUMNS]
+LEGACY_HEADERS = (
+    ["name", *URL_COLUMNS],
+    ["id", "name", *URL_COLUMNS],
+    ["id", "name", "url"],
+    ["name", "id", "url"],
+)
 TV360_URL = re.compile(r"https://tv360\.vn/tv/([1-9][0-9]*)\?ch=\1")
 LAST_ID = 512
 PAGE_PREFIX_LIMIT = 256 * 1024
@@ -31,6 +37,7 @@ class Channel:
     urlvtv: str = ""
     urllocal: str = ""
     urlhash: str = ""
+    tvg_id: str = ""
 
 
 def channel_url(channel_id):
@@ -139,6 +146,7 @@ def read_catalog(path):
                 values.get("urlvtv", ""),
                 values.get("urllocal", ""),
                 values.get("urlhash", ""),
+                tvg_id=values.get("tvg-id", ""),
             ))
     return channels, header != HEADER
 
@@ -213,7 +221,7 @@ def write_catalog(path, channels):
             writer.writerow(HEADER)
             for channel in channels:
                 writer.writerow([
-                    channel.name, channel.url360, channel.urlvtv,
+                    channel.name, channel.tvg_id, channel.url360, channel.urlvtv,
                     channel.urllocal, channel.urlhash,
                 ])
         temporary.replace(path)
