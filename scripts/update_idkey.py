@@ -1,4 +1,4 @@
-"""Update the TV360 channel catalog from public channel pages."""
+"""Update the TV360 and VTVgo catalog URLs from public channel pages."""
 
 import argparse
 import csv
@@ -6,6 +6,7 @@ import re
 import sys
 import time
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
 from html.parser import HTMLParser
 from pathlib import Path
@@ -13,6 +14,11 @@ from unicodedata import normalize
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urljoin, urlsplit
 from urllib.request import Request, urlopen
+
+if __package__:
+    from . import vtvgo
+else:
+    import vtvgo
 
 
 CATALOG = Path(__file__).resolve().parents[1] / "idkey.tsv"
@@ -28,6 +34,8 @@ TV360_URL = re.compile(r"https://tv360\.vn/tv/([1-9][0-9]*)\?ch=\1")
 LAST_ID = 512
 PAGE_PREFIX_LIMIT = 256 * 1024
 REQUEST_INTERVAL = 1
+SCAN_TIMEOUT = 25 * 60
+PARTIAL_SCAN = 3
 
 
 @dataclass(frozen=True)
@@ -151,36 +159,39 @@ def read_catalog(path):
     return channels, header != HEADER
 
 
-def scan_channels(first_id, last_id):
+def scan_channels(first_id, last_id, fetch_name, provider):
     found = {}
     failed = 0
     consecutive_errors = 0
+    deadline = time.monotonic() + SCAN_TIMEOUT
     for channel_id in range(first_id, last_id + 1):
         if channel_id > first_id:
             time.sleep(REQUEST_INTERVAL)
+        if time.monotonic() >= deadline:
+            raise RuntimeError(f"{provider} exceeded the scan time limit.")
         try:
-            name = fetch_channel_name(channel_id)
+            name = fetch_name(channel_id)
         except (URLError, OSError) as error:
             failed += 1
             consecutive_errors += 1
             if isinstance(error, HTTPError) and error.code in (403, 429):
-                raise RuntimeError(f"TV360 rejected requests (HTTP {error.code}); catalog left unchanged.") from None
-            print(f"ID {channel_id}: request failed ({type(error).__name__}).", file=sys.stderr)
+                raise RuntimeError(f"{provider} rejected requests (HTTP {error.code}).") from None
+            print(f"{provider} ID {channel_id} request failed ({type(error).__name__}).", file=sys.stderr)
             if consecutive_errors >= 4:
-                raise RuntimeError("Four consecutive requests failed; catalog left unchanged.") from None
+                raise RuntimeError(f"Four consecutive {provider} requests failed.") from None
         else:
             consecutive_errors = 0
             if name:
                 found[channel_id] = name
         if channel_id % 64 == 0:
-            print(f"Through ID {channel_id}: {len(found)} confirmed, {failed} request errors.", flush=True)
+            print(f"{provider} through ID {channel_id}: {len(found)} confirmed, {failed} request errors.", flush=True)
     if not found:
-        raise RuntimeError("No channel IDs could be confirmed; catalog left unchanged.")
-    print(f"Confirmed {len(found)} IDs. Request errors: {failed}.")
+        raise RuntimeError(f"No {provider} channel IDs could be confirmed.")
+    print(f"{provider} confirmed {len(found)} IDs with {failed} request errors.")
     return found
 
 
-def merge_catalog(existing, found):
+def merge_catalog(existing, found, *, column="url360", page_url=channel_url, id_from_url=channel_id_from_url):
     def name_key(name):
         return normalize("NFC", " ".join(name.split())).casefold()
 
@@ -189,18 +200,19 @@ def merge_catalog(existing, found):
         ids_by_name[name_key(name)].append(channel_id)
 
     existing_names = Counter(name_key(channel.name) for channel in existing)
-    used_ids = {channel_id_from_url(channel.url360) for channel in existing}
+    used_ids = {id_from_url(getattr(channel, column)) for channel in existing}
     updated = []
     for channel in existing:
-        channel_id = channel_id_from_url(channel.url360)
-        if channel_id is None:
+        current_url = getattr(channel, column)
+        channel_id = id_from_url(current_url)
+        if channel_id is None and (column == "url360" or not current_url.strip()):
             key = name_key(channel.name)
             matches = ids_by_name.get(key, [])
             if existing_names[key] == 1 and len(matches) == 1 and matches[0] not in used_ids:
                 channel_id = matches[0]
                 used_ids.add(channel_id)
         if channel_id in found:
-            channel = replace(channel, url360=channel_url(channel_id))
+            channel = replace(channel, **{column: page_url(channel_id)})
         updated.append(channel)
 
     names = set(existing_names)
@@ -209,7 +221,7 @@ def merge_catalog(existing, found):
         if channel_id in used_ids or key in names:
             continue
         names.add(key)
-        updated.append(Channel(name, channel_url(channel_id)))
+        updated.append(replace(Channel(name, ""), **{column: page_url(channel_id)}))
     return updated
 
 
@@ -239,16 +251,38 @@ def main():
         parser.error(f"IDs must satisfy 1 <= first-id <= last-id <= {LAST_ID}.")
     try:
         existing, needs_reformat = read_catalog(CATALOG)
-        found = scan_channels(args.first_id, args.last_id)
-        updated = merge_catalog(existing, found)
+        sources = {"TV360": fetch_channel_name, "VTVgo": vtvgo.fetch_channel_name}
+        found = {}
+        with ThreadPoolExecutor(max_workers=len(sources)) as pool:
+            scans = {
+                provider: pool.submit(scan_channels, args.first_id, args.last_id, fetch_name, provider)
+                for provider, fetch_name in sources.items()
+            }
+            for provider, scan in scans.items():
+                try:
+                    found[provider] = scan.result()
+                except RuntimeError as error:
+                    print(error, file=sys.stderr, flush=True)
+        if not found:
+            return 1
+        updated = merge_catalog(existing, found.get("TV360", {}))
+        updated = merge_catalog(
+            updated, found.get("VTVgo", {}), column="urlvtv",
+            page_url=vtvgo.channel_url, id_from_url=vtvgo.channel_id_from_url,
+        )
         added = len(updated) - len(existing)
-        refreshed = sum(old.url360 != new.url360 for old, new in zip(existing, updated))
-        print(f"Catalog: {len(updated)} channels, {added} added, {refreshed} TV360 URLs updated.")
+        refreshed360 = sum(old.url360 != new.url360 for old, new in zip(existing, updated))
+        refreshed_vtv = sum(old.urlvtv != new.urlvtv for old, new in zip(existing, updated))
+        print(
+            f"Catalog: {len(updated)} channels, {added} added, "
+            f"{refreshed360} TV360 and {refreshed_vtv} VTVgo URLs updated."
+        )
         if (updated != existing or needs_reformat) and not args.dry_run:
             write_catalog(CATALOG, updated)
+        return 0 if len(found) == len(sources) else PARTIAL_SCAN
     except (csv.Error, UnicodeError, OSError, ValueError, RuntimeError) as error:
         parser.exit(1, f"{error}\n")
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
