@@ -4,6 +4,7 @@ VTV2	vtv2hd	https://tv360.vn/tv/3?ch=3	https://vtvgo.vn/channel/2
 VTV3	vtv3hd	https://tv360.vn/tv/4?ch=4	https://vtvgo.vn/channel/3		
 VTV4	vtv4hd	https://tv360.vn/tv/108?ch=108	https://vtvgo.vn/channel/4		
 VTV5	vtv5hd	https://tv360.vn/tv/110?ch=110	https://vtvgo.vn/channel/5		
+VTV6	vtv6hd		https://vtvgo.vn/channel/13		
 VTV7	vtv7hd	https://tv360.vn/tv/6?ch=6	https://vtvgo.vn/channel/27		
 VTV8	vtv8hd	https://tv360.vn/tv/115?ch=115	https://vtvgo.vn/channel/36		
 VTV9	vtv9hd	https://tv360.vn/tv/8?ch=8	https://vtvgo.vn/channel/39		
@@ -26,6 +27,7 @@ HTV1	htv1	https://tv360.vn/tv/190?ch=190
 HTV2	htv2hd	https://tv360.vn/tv/191?ch=191			
 HTV3	htv3	https://tv360.vn/tv/192?ch=192			
 HTV4	htv4	https://tv360.vn/tv/9?ch=9			
+HTV5	htv5				
 HTV Thể Thao	htvthethaohd	https://tv360.vn/tv/195?ch=195			
 Cần Thơ 1	cantho1	https://tv360.vn/tv/47?ch=47	https://vtvgo.vn/channel/243		
 Cần Thơ 2	cantho2	https://tv360.vn/tv/61?ch=61	https://vtvgo.vn/channel/244		
@@ -35,6 +37,8 @@ Hà Nội 2	hanoi2	https://tv360.vn/tv/34?ch=34	https://vtvgo.vn/channel/17
 Hải Phòng	haiphong	https://tv360.vn/tv/60?ch=60	https://vtvgo.vn/channel/444		
 Hải Phòng 3	haiphong3	https://tv360.vn/tv/59?ch=59	https://vtvgo.vn/channel/143		
 Đồng Nai 1	dongnai1	https://tv360.vn/tv/53?ch=53	https://vtvgo.vn/channel/234		
+Đồng Nai 2	dongnai2	https://tv360.vn/tv/255?ch=255	https://vtvgo.vn/channel/145		
+ĐN3 NRTV | Báo và PTTH TP Đồng Nai	dongnai3				
 Huế	hue	https://tv360.vn/tv/63?ch=63	https://vtvgo.vn/channel/127		
 Đà Nẵng 1	danang1	https://tv360.vn/tv/49?ch=49	https://vtvgo.vn/channel/175		
 Đà Nẵng 2	danang2	https://tv360.vn/tv/80?ch=80			
@@ -50,6 +54,7 @@ Sơn La	sonla	https://tv360.vn/tv/85?ch=85	https://vtvgo.vn/channel/254
 Lai Châu	laichau	https://tv360.vn/tv/68?ch=68	https://vtvgo.vn/channel/228		
 An Giang 1	angiang1	https://tv360.vn/tv/66?ch=66	https://vtvgo.vn/channel/231		
 An Giang 2	angiang2	https://tv360.vn/tv/35?ch=35			
+ATV3 | Báo và PTTH An Giang	angiang3				
 Cà Mau	camau	https://tv360.vn/tv/46?ch=46	https://vtvgo.vn/channel/218		
 Đồng Tháp 1	dongthap1	https://tv360.vn/tv/54?ch=54	https://vtvgo.vn/channel/133		
 Đồng Tháp 2	dongthap2	https://tv360.vn/tv/90?ch=90			
@@ -59,6 +64,7 @@ Khánh Hòa	khanhhoa	https://tv360.vn/tv/65?ch=65	https://vtvgo.vn/channel/125
 Khánh Hòa 1	khanhhoa1	https://tv360.vn/tv/76?ch=76			
 Gia Lai	gialai	https://tv360.vn/tv/55?ch=55	https://vtvgo.vn/channel/223		
 Quảng Ngãi	quangngai	https://tv360.vn/tv/81?ch=81			
+QNgTV2 | Báo và PTTH Quảng Ngãi	quangngai2				
 Quảng Trị	quangtri	https://tv360.vn/tv/83?ch=83	https://vtvgo.vn/channel/236		
 Ninh Bình	ninhbinh	https://tv360.vn/tv/75?ch=75	https://vtvgo.vn/channel/183		
 Hưng Yên	hungyen	https://tv360.vn/tv/64?ch=64	https://vtvgo.vn/channel/185		
@@ -67,14 +73,37 @@ Phú Thọ	phutho	https://tv360.vn/tv/77?ch=77	https://vtvgo.vn/channel/229
 Thái Nguyên	thainguyen	https://tv360.vn/tv/88?ch=88	https://vtvgo.vn/channel/238		
 Lào Cai	laocai	https://tv360.vn/tv/71?ch=71	https://vtvgo.vn/channel/247		
 Tuyên Quang	tuyenquang	https://tv360.vn/tv/92?ch=92	https://vtvgo.vn/channel/235		
+Vietnam Today	vietnamtoday				
 HTVC+ Channel B	htvcplushd	https://tv360.vn/tv/132?ch=132			
 HTVC thuần việt	htvcthuanviet	https://tv360.vn/tv/13?ch=13			
 HTVC gia đình	htvcgiadinhhd	https://tv360.vn/tv/11?ch=11			
 HTVC phụ Nữ	htvcphunuhd	https://tv360.vn/tv/12?ch=12			
 HTVC du lịch & cuộc sống	htvcdulichhd	https://tv360.vn/tv/133?ch=133			
+	htvccanhachd				
 HITV	hitv	https://tv360.vn/tv/32?ch=32			
 YouTV	youtv	https://tv360.vn/tv/31?ch=31			
+SCTV1	sctv1hd				
+SCTV3	sctv3hd				
+SCTV4	sctv4hd				
+SCTV5	sctv5hd				
 SCTV6	sctv6hd	https://tv360.vn/tv/232?ch=232			
+SCTV7	sctv7hd				
+SCTV8	sctv8hd				
+SCTV9	sctv9hd				
+SCTV10	sctv10hd				
+SCTV11	sctv11hd				
+SCTV12	sctv12hd				
+SCTV13	sctv13hd				
+SCTV14	sctv14hd				
+SCTV16	sctv16hd				
+SCTV18	sctv18hd				
+SCTV19	sctv19hd				
+SCTV20	sctv20hd				
+SCTV21 - Việt Nam Ký Ức	sctv21hd				
+SCTV Phim Tổng Hợp	sctvhdpth				
+SCTV17	sctv17hd				
+SCTV22	sctv22hd				
+SCTV15	sctv15hd				
 VTVcab 1 - Vie Giải Trí HD	onviegiaitri	https://tv360.vn/tv/180?ch=180			
 VTVcab 2 - Phim Việt HD	onphimviet	https://tv360.vn/tv/175?ch=175			
 Vtvcab 4 – On Movies	onmovies	https://tv360.vn/tv/181?ch=181			
@@ -91,6 +120,8 @@ VTVcab 20 - V Family HD	onvfamily	https://tv360.vn/tv/187?ch=187
 VTVcab 21- Cartoon Kids HD	onkids	https://tv360.vn/tv/179?ch=179			
 VTVcab 22 - Life TV HD	onlife	https://tv360.vn/tv/188?ch=188			
 VTVcab 23 - Golf Channel	ongolf	https://tv360.vn/tv/169?ch=169			
+TVB VIỆT NAM	tvbvn				
+Cartoon	cartoonhd	https://tv360.vn/tv/277?ch=277			
 Cartoon	cartoonhd	https://tv360.vn/tv/277?ch=277			
 Discovery Channel	discoveryhd	https://tv360.vn/tv/279?ch=279			
 TV360+ 2		https://tv360.vn/tv/1?ch=1			
@@ -117,11 +148,9 @@ Outdoor HD		https://tv360.vn/tv/216?ch=216
 DreamWorks		https://tv360.vn/tv/235?ch=235			
 Bloomberg		https://tv360.vn/tv/237?ch=237			
 Cinemax		https://tv360.vn/tv/239?ch=239			
-Đồng Nai 2	dongnai2	https://tv360.vn/tv/255?ch=255	https://vtvgo.vn/channel/145		
 HBO		https://tv360.vn/tv/271?ch=271			
 Warner TV		https://tv360.vn/tv/273?ch=273			
 CNN		https://tv360.vn/tv/275?ch=275			
 AXN		https://tv360.vn/tv/281?ch=281			
 ABC Australia		https://tv360.vn/tv/283?ch=283			
-VTV6	vtv6hd		https://vtvgo.vn/channel/13		
 Truyền hình Tây Ninh 2			https://vtvgo.vn/channel/222		

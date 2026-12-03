@@ -5,7 +5,7 @@ import csv
 import re
 import sys
 import time
-from collections import Counter, defaultdict
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
 from html.parser import HTMLParser
@@ -146,8 +146,9 @@ def read_catalog(path):
                 raise ValueError(f"Invalid idkey.tsv row {rows.line_num}.")
             values = dict(zip(header, row))
             name = values["name"]
-            if not name.strip():
-                raise ValueError(f"Missing name in idkey.tsv row {rows.line_num}.")
+            tvg_id = values.get("tvg-id", "")
+            if not name.strip() and not normalize_tvg_id(tvg_id):
+                raise ValueError(f"Missing name and tvg-id in idkey.tsv row {rows.line_num}.")
             url360 = values.get("url360", values.get("url", ""))
             if "id" in values:
                 legacy_id = values["id"]
@@ -163,7 +164,7 @@ def read_catalog(path):
                 values.get("urlvtv", ""),
                 values.get("urllocal", ""),
                 values.get("urlhash", ""),
-                tvg_id=values.get("tvg-id", ""),
+                tvg_id=tvg_id,
             ))
     return channels, header != HEADER
 
@@ -210,7 +211,7 @@ def identity_name(name):
 
 
 def normalize_tvg_id(value):
-    return value.strip().lstrip("#").casefold()
+    return value.strip().lstrip("#").strip().casefold()
 
 
 def tvg_ids_by_name(channels, playlist):
@@ -271,8 +272,11 @@ def merge_catalog(existing, found, *, column="url360", page_url=channel_url, id_
     for channel_id, name in found.items():
         ids_by_key[found_key(name)].append(channel_id)
 
-    existing_keys = Counter(existing_key(channel) for channel in existing)
+    existing_entries = defaultdict(set)
+    for channel in existing:
+        existing_entries[existing_key(channel)].add(channel)
     used_ids = {id_from_url(getattr(channel, column)) for channel in existing}
+    matched_ids = {}
     updated = []
     for channel in existing:
         current_url = getattr(channel, column)
@@ -280,15 +284,21 @@ def merge_catalog(existing, found, *, column="url360", page_url=channel_url, id_
         if channel_id is None and (column == "url360" or not current_url.strip()):
             key = existing_key(channel)
             matches = ids_by_key.get(key, [])
-            if existing_keys[key] == 1 and len(matches) == 1 and matches[0] not in used_ids:
+            if key in matched_ids:
+                channel_id = matched_ids[key]
+            elif len(existing_entries[key]) == 1 and len(matches) == 1 and matches[0] not in used_ids:
                 channel_id = matches[0]
+                matched_ids[key] = channel_id
                 used_ids.add(channel_id)
         if channel_id in found:
-            channel = replace(channel, **{column: page_url(channel_id)})
+            fields = {column: page_url(channel_id)}
+            if not channel.name.strip():
+                fields["name"] = found[channel_id]
+            channel = replace(channel, **fields)
         updated.append(channel)
 
     names = {name_key(channel.name) for channel in existing}
-    keys = set(existing_keys)
+    keys = set(existing_entries)
     for channel_id, name in found.items():
         key = found_key(name)
         label = name_key(name)
@@ -350,9 +360,12 @@ def main():
                     print(error, file=sys.stderr, flush=True)
         if not found:
             return 1
-        updated = merge_catalog(existing, found.get("TV360", {}))
+        playlist = PLAYLIST.read_text(encoding="utf-8-sig")
+        updated = existing
+        if "TV360" in found:
+            updated = merge_catalog(updated, found["TV360"], identities=tvg_ids_by_name(updated, playlist))
         if "VTVgo" in found:
-            identities = tvg_ids_by_name(updated, PLAYLIST.read_text(encoding="utf-8-sig"))
+            identities = tvg_ids_by_name(updated, playlist)
             updated = merge_catalog(
                 updated, found["VTVgo"], column="urlvtv", page_url=vtvgo.channel_url,
                 id_from_url=vtvgo.channel_id_from_url, identities=identities,
