@@ -33,7 +33,8 @@ LEGACY_HEADERS = (
 )
 TV360_URL = re.compile(r"https://tv360\.vn/tv/([1-9][0-9]*)\?ch=\1")
 EXTINF = re.compile(r'#EXTINF:((?:[^",]|"[^"]*")*),(.*)')
-TVG_ID = re.compile(r'(?<!\S)tvg-id\s*=\s*(?:"([^"]*)"|([^\s"]+))', re.IGNORECASE)
+EXTINF_ATTRIBUTE = re.compile(r'(?<!\S)([\w-]+)\s*=\s*(?:"([^"]*)"|([^\s"]+))')
+NUMBERED_STATION = re.compile(r"([a-z]+)([1-9][0-9]*)")
 VTVGO_NAME_ALIASES = {
     "congannhandan": "antv",
     "quocphongvietnam": "qpvn",
@@ -214,6 +215,7 @@ def normalize_tvg_id(value):
 
 def tvg_ids_by_name(channels, playlist):
     identities = defaultdict(set)
+    local_stations = defaultdict(dict)
 
     def add(name, code):
         code = normalize_tvg_id(code)
@@ -225,8 +227,22 @@ def tvg_ids_by_name(channels, playlist):
         add(row.name, row.tvg_id)
     for line in playlist.splitlines():
         entry = EXTINF.fullmatch(line)
-        if entry and (code := TVG_ID.search(entry[1])):
-            add(entry[2], code[1] if code[1] is not None else code[2])
+        if not entry:
+            continue
+        attributes = {
+            name.casefold(): quoted if quoted is not None else plain
+            for name, quoted, plain in (match.groups() for match in EXTINF_ATTRIBUTE.finditer(entry[1]))
+        }
+        code = normalize_tvg_id(attributes.get("tvg-id", ""))
+        add(entry[2], code)
+        number = NUMBERED_STATION.fullmatch(code.removesuffix("hd"))
+        if number and "diaphuong" in identity_name(attributes.get("group-title", "")):
+            local_stations[number[1]].setdefault(number[2], set()).add(code)
+
+    for station, numbered in local_stations.items():
+        first_channel = numbered.get("1", set())
+        if len(numbered) > 1 and len(first_channel) == 1:
+            identities.setdefault(station, first_channel)
     return {name: next(iter(codes)) for name, codes in identities.items() if name and len(codes) == 1}
 
 

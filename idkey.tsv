@@ -15,7 +15,7 @@ QPVN HD	qpvnhd	https://tv360.vn/tv/19?ch=19	https://vtvgo.vn/channel/103
 HTV7 HD	htv7hd	https://tv360.vn/tv/193?ch=193			
 HTV9 HD	htv9hd	https://tv360.vn/tv/194?ch=194			
 Lâm Đồng 2	lamdong2	https://tv360.vn/tv/45?ch=45			
-Lâm Đồng 1	lamdong1	https://tv360.vn/tv/69?ch=69			
+Lâm Đồng 1	lamdong1	https://tv360.vn/tv/69?ch=69	https://vtvgo.vn/channel/224		
 SCTV2 - Today TV	sctv2hd	https://tv360.vn/tv/201?ch=201			
 Vĩnh Long 1	vinhlong1hd	https://tv360.vn/tv/25?ch=25			
 Vĩnh Long 2	vinhlong2hd	https://tv360.vn/tv/26?ch=26			
@@ -48,7 +48,7 @@ Lạng Sơn	langson	https://tv360.vn/tv/70?ch=70	https://vtvgo.vn/channel/321
 Sơn La	sonla	https://tv360.vn/tv/85?ch=85	https://vtvgo.vn/channel/254		
 Điện Biên	dienbien	https://tv360.vn/tv/52?ch=52	https://vtvgo.vn/channel/230		
 Lai Châu	laichau	https://tv360.vn/tv/68?ch=68	https://vtvgo.vn/channel/228		
-An Giang 1	angiang1	https://tv360.vn/tv/66?ch=66			
+An Giang 1	angiang1	https://tv360.vn/tv/66?ch=66	https://vtvgo.vn/channel/231		
 An Giang 2	angiang2	https://tv360.vn/tv/35?ch=35			
 Cà Mau	camau	https://tv360.vn/tv/46?ch=46	https://vtvgo.vn/channel/218		
 Đồng Tháp 1	dongthap1	https://tv360.vn/tv/54?ch=54	https://vtvgo.vn/channel/133		
@@ -125,5 +125,3 @@ AXN		https://tv360.vn/tv/281?ch=281
 ABC Australia		https://tv360.vn/tv/283?ch=283			
 VTV6	vtv6hd		https://vtvgo.vn/channel/13		
 Truyền hình Tây Ninh 2			https://vtvgo.vn/channel/222		
-Truyền hình Lâm Đồng			https://vtvgo.vn/channel/224		
-Truyền hình An Giang			https://vtvgo.vn/channel/231		
