@@ -1,4 +1,4 @@
-name: Cập nhật idkey.tsv
+name: tunning url tv
 
 on:
   schedule:
@@ -7,8 +7,16 @@ on:
     - cron: '35 16 * * *'
   workflow_dispatch:
     inputs:
+      scan_tv360:
+        description: 'Quét TV360'
+        type: boolean
+        default: true
+      scan_vtvgo:
+        description: 'Quét VTVgo'
+        type: boolean
+        default: true
       preview:
-        description: 'Thử đọc ID 1–4 trên TV360 và VTVgo mà không cập nhật tệp'
+        description: 'Thử đọc ID 1–4 ở các nguồn đã chọn mà không cập nhật tệp'
         type: boolean
         default: false
 
@@ -47,14 +55,29 @@ jobs:
         if: steps.daily.outputs.skip_scan != 'true'
         with:
           python-version: '3.12'
-      - name: Thử đọc tên kênh
-        if: ${{ inputs.preview }}
-        run: python scripts/update_idkey.py --first-id 1 --last-id 4 --dry-run
-      - name: Quét TV360, VTVgo và cập nhật idkey.tsv
-        if: ${{ !inputs.preview && steps.daily.outputs.skip_scan != 'true' }}
+      - name: Quét các nguồn đã chọn
+        if: steps.daily.outputs.skip_scan != 'true'
+        env:
+          SCAN_TV360: ${{ github.event_name == 'schedule' || inputs.scan_tv360 }}
+          SCAN_VTVGO: ${{ github.event_name == 'schedule' || inputs.scan_vtvgo }}
+          PREVIEW: ${{ inputs.preview }}
         run: |
+          sources=()
+          if [[ "$SCAN_TV360" == 'true' ]]; then
+            sources+=(--source tv360)
+          fi
+          if [[ "$SCAN_VTVGO" == 'true' ]]; then
+            sources+=(--source vtvgo)
+          fi
+          if (( ${#sources[@]} == 0 )); then
+            echo 'Chọn ít nhất một nguồn để quét.' >&2
+            exit 1
+          fi
+          if [[ "$PREVIEW" == 'true' ]]; then
+            exec python scripts/update_idkey.py "${sources[@]}" --first-id 1 --last-id 4 --dry-run
+          fi
           scan_status=0
-          python scripts/update_idkey.py || scan_status=$?
+          python scripts/update_idkey.py "${sources[@]}" || scan_status=$?
           # A partial scan can publish verified changes and still trigger the backup.
           if [[ "$scan_status" != 0 && "$scan_status" != 3 ]]; then
             exit "$scan_status"

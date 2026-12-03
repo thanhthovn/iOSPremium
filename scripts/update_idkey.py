@@ -242,16 +242,23 @@ def write_catalog(path, channels):
 
 
 def main():
+    available_sources = {
+        "tv360": ("TV360", fetch_channel_name),
+        "vtvgo": ("VTVgo", vtvgo.fetch_channel_name),
+    }
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--first-id", type=int, default=1)
     parser.add_argument("--last-id", type=int, default=LAST_ID)
+    parser.add_argument("--source", action="append", choices=tuple(available_sources),
+                        help="Select a provider. Repeat to scan both, which is also the default.")
     parser.add_argument("--dry-run", action="store_true", help="Report changes without writing idkey.tsv.")
     args = parser.parse_args()
     if not 1 <= args.first_id <= args.last_id <= LAST_ID:
         parser.error(f"IDs must satisfy 1 <= first-id <= last-id <= {LAST_ID}.")
     try:
         existing, needs_reformat = read_catalog(CATALOG)
-        sources = {"TV360": fetch_channel_name, "VTVgo": vtvgo.fetch_channel_name}
+        selected = args.source or available_sources
+        sources = {name: fetch for key, (name, fetch) in available_sources.items() if key in selected}
         found = {}
         with ThreadPoolExecutor(max_workers=len(sources)) as pool:
             scans = {
