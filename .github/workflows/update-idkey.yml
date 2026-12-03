@@ -2,8 +2,9 @@ name: Cập nhật idkey.tsv
 
 on:
   schedule:
-    - cron: '0 23 * * *'
-      timezone: Asia/Ho_Chi_Minh
+    # 23:00 and 23:35 in Vietnam (UTC+7).
+    - cron: '0 16 * * *'
+    - cron: '35 16 * * *'
   workflow_dispatch:
     inputs:
       preview:
@@ -12,6 +13,7 @@ on:
         default: false
 
 permissions:
+  actions: read
   contents: write
 
 concurrency:
@@ -24,15 +26,30 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - name: Kiểm tra lượt cập nhật tự động tối nay
+        id: daily
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          window_start=$(date -u -d '16 hours ago' +%FT16:00:00Z)
+          if successes=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/update-idkey.yml/runs" \
+            -f branch=main -f event=schedule -f status=success -f "created=>=$window_start" \
+            -f per_page=1 --jq '.total_count') && [[ "$successes" =~ ^[1-9][0-9]*$ ]]; then
+            echo 'skip_scan=true' >> "$GITHUB_OUTPUT"
+            echo 'Đã có lượt cập nhật tự động thành công trong khung giờ này.'
+          fi
       - uses: actions/checkout@v6
+        if: steps.daily.outputs.skip_scan != 'true'
       - uses: actions/setup-python@v6
+        if: steps.daily.outputs.skip_scan != 'true'
         with:
           python-version: '3.12'
       - name: Thử đọc tên kênh
         if: ${{ inputs.preview }}
         run: python scripts/update_idkey.py --first-id 1 --last-id 4 --dry-run
       - name: Quét TV360 và cập nhật idkey.tsv
-        if: ${{ !inputs.preview }}
+        if: ${{ !inputs.preview && steps.daily.outputs.skip_scan != 'true' }}
         run: |
           python scripts/update_idkey.py
           if git diff --quiet -- idkey.tsv; then
