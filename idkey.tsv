@@ -1,15 +1,15 @@
 name	tvg-id	url360	urlvtv	urllocal	urlhash
-VTV1	vtv1hd	https://tv360.vn/tv/2?ch=2			
-VTV2	vtv2hd	https://tv360.vn/tv/3?ch=3			
-VTV3	vtv3hd	https://tv360.vn/tv/4?ch=4			
-VTV4	vtv4hd	https://tv360.vn/tv/108?ch=108			
-VTV5	vtv5hd	https://tv360.vn/tv/110?ch=110			
-VTV7	vtv7hd	https://tv360.vn/tv/6?ch=6			
-VTV8	vtv8hd	https://tv360.vn/tv/115?ch=115			
-VTV9	vtv9hd	https://tv360.vn/tv/8?ch=8			
-VTV10	vtv10hd	https://tv360.vn/tv/98?ch=98			
-VTV5 Tây Nam Bộ	vtv5hdtnb	https://tv360.vn/tv/157?ch=157			
-VTV5 Tây Nguyên	vtv5hdtn	https://tv360.vn/tv/207?ch=207			
+VTV1	vtv1hd	https://tv360.vn/tv/2?ch=2	https://vtvgo.vn/channel/1		
+VTV2	vtv2hd	https://tv360.vn/tv/3?ch=3	https://vtvgo.vn/channel/2		
+VTV3	vtv3hd	https://tv360.vn/tv/4?ch=4	https://vtvgo.vn/channel/3		
+VTV4	vtv4hd	https://tv360.vn/tv/108?ch=108	https://vtvgo.vn/channel/4		
+VTV5	vtv5hd	https://tv360.vn/tv/110?ch=110	https://vtvgo.vn/channel/5		
+VTV7	vtv7hd	https://tv360.vn/tv/6?ch=6	https://vtvgo.vn/channel/27		
+VTV8	vtv8hd	https://tv360.vn/tv/115?ch=115	https://vtvgo.vn/channel/36		
+VTV9	vtv9hd	https://tv360.vn/tv/8?ch=8	https://vtvgo.vn/channel/39		
+VTV10	vtv10hd	https://tv360.vn/tv/98?ch=98	https://vtvgo.vn/channel/6		
+VTV5 Tây Nam Bộ	vtv5hdtnb	https://tv360.vn/tv/157?ch=157	https://vtvgo.vn/channel/7		
+VTV5 Tây Nguyên	vtv5hdtn	https://tv360.vn/tv/207?ch=207	https://vtvgo.vn/channel/163		
 ANTV	antvhd	https://tv360.vn/tv/20?ch=20			
 QPVN HD	qpvnhd	https://tv360.vn/tv/19?ch=19			
 HTV7 HD	htv7hd	https://tv360.vn/tv/193?ch=193			
@@ -123,3 +123,42 @@ Warner TV		https://tv360.vn/tv/273?ch=273
 CNN		https://tv360.vn/tv/275?ch=275			
 AXN		https://tv360.vn/tv/281?ch=281			
 ABC Australia		https://tv360.vn/tv/283?ch=283			
+VTV6			https://vtvgo.vn/channel/13		
+Truyền hình Hà Nội 2			https://vtvgo.vn/channel/17		
+Truyền hình Công an Nhân dân			https://vtvgo.vn/channel/89		
+Truyền hình Quốc phòng Việt Nam			https://vtvgo.vn/channel/103		
+Truyền hình Hà Nội 1			https://vtvgo.vn/channel/111		
+Truyền hình Quảng Ninh 1			https://vtvgo.vn/channel/119		
+Truyền hình Quảng Ninh 3			https://vtvgo.vn/channel/120		
+Truyền hình Nghệ An			https://vtvgo.vn/channel/121		
+Truyền hình Khánh Hòa			https://vtvgo.vn/channel/125		
+Đài PTTH tỉnh Thừa Thiên Huế			https://vtvgo.vn/channel/127		
+Truyền hình Đồng Tháp 1			https://vtvgo.vn/channel/133		
+Truyền hình Hải Phòng 3			https://vtvgo.vn/channel/143		
+Truyền hình Đồng Nai 2			https://vtvgo.vn/channel/145		
+Truyền hình Đà Nẵng 1			https://vtvgo.vn/channel/175		
+Truyền hình Thanh Hóa			https://vtvgo.vn/channel/181		
+Truyền hình Ninh Bình			https://vtvgo.vn/channel/183		
+Truyền hình Hưng Yên			https://vtvgo.vn/channel/185		
+Truyền hình Cà Mau			https://vtvgo.vn/channel/218		
+Truyền hình Bắc Ninh			https://vtvgo.vn/channel/219		
+Truyền hình Đắk Lắk			https://vtvgo.vn/channel/221		
+Truyền hình Tây Ninh 2			https://vtvgo.vn/channel/222		
+Truyền hình Gia Lai			https://vtvgo.vn/channel/223		
+Truyền hình Lâm Đồng			https://vtvgo.vn/channel/224		
+Truyền hình Lai Châu			https://vtvgo.vn/channel/228		
+Truyền hình Phú Thọ			https://vtvgo.vn/channel/229		
+Truyền hình Điện Biên			https://vtvgo.vn/channel/230		
+Truyền hình An Giang			https://vtvgo.vn/channel/231		
+Truyền hình Đồng Nai 1			https://vtvgo.vn/channel/234		
+Truyền hình Tuyên Quang			https://vtvgo.vn/channel/235		
+Truyền hình Quảng Trị			https://vtvgo.vn/channel/236		
+Truyền hình Thái Nguyên			https://vtvgo.vn/channel/238		
+Truyền hình Cần Thơ 1			https://vtvgo.vn/channel/243		
+Truyền hình Cần Thơ 2			https://vtvgo.vn/channel/244		
+Truyền hình Lào Cai			https://vtvgo.vn/channel/247		
+Truyền hình Sơn La			https://vtvgo.vn/channel/254		
+Truyền hình Tây Ninh 1			https://vtvgo.vn/channel/255		
+Truyền hình Lạng Sơn			https://vtvgo.vn/channel/321		
+Truyền hình Hà Tĩnh			https://vtvgo.vn/channel/333		
+Truyền hình Hải Phòng			https://vtvgo.vn/channel/444		
