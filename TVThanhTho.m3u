@@ -68,7 +68,7 @@ https://rr1-ateme.tv360.vn/live/eds/pihLyfbVtoQFvxWatul77-HdcofiMfX-Lc9zgzl6-FYt
 https://fo-hlc.tv360.vn/bpk-tv/249/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTY4MjYwMzMsInVyaSI6Ii9icGstdHYvMjQ5L291dHB1dC9pbmRleC5tM3U4In0.8d6Yavr57VfvVtjK_yr-ZyKqFhsI_m928MjaAfAYpG0&minrate=0&maxrate=12000000&uid=113.183.231.86
 #EXTINF:-1 tvg-id="vinhlong3hd" group-title="📡BÁO và PTTH Địa phương" tvg-logo="https://raw.githubusercontent.com/thanhthovn/iOSPremium/refs/heads/logo/vinhlong3.png", THVL3 | Báo và PTTH Vĩnh Long
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Safari/537.36 Edg/113.0.1774.57
-https://ec05-pop1-hlc.tv360.vn/bpk-token/sagdoxz3redv6fs5f7hjedbxl6iayn27/bpk-tv/250/output/250-audio_198800_eng_iv_4=196800-video_iv_4=1067600.m3u8
+https://fo-hlc.tv360.vn/bpk-tv/250/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTY4MjY4OTQsInVyaSI6Ii9icGstdHYvMjUwL291dHB1dC9pbmRleC5tM3U4In0.MaQR2wvVJG3EjIfYiySrEgiERv2iS6XXxSWMEOeDNcU&minrate=0&maxrate=12000000&uid=113.183.231.86
 #EXTINF:-1 tvg-id="vinhlong4hd" group-title="📡BÁO và PTTH Địa phương" tvg-logo="https://raw.githubusercontent.com/thanhthovn/iOSPremium/refs/heads/logo/vinhlong4.png", THVL4 | Báo và PTTH Vĩnh Long
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Safari/537.36 Edg/113.0.1774.57
 https://freem3u.xyz/api/live/play.m3u8?vid=220
@@ -221,7 +221,7 @@ https://rr1-ateme.tv360.vn/live/eds/320/HLS_Clean_MHL_2s/320.m3u8?cdntoken=eyJhb
 https://fo-hlc.tv360.vn/bpk-tv/381/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTY4MjYwNzIsInVyaSI6Ii9icGstdHYvMzgxL291dHB1dC9pbmRleC5tM3U4In0.dh_DUmo2OvlUdpO5v73uxW7ZqxZKz-IBpA6Y9ndzQik&minrate=0&maxrate=12000000&uid=113.183.231.86
 
 #EXTINF:-1 tvg-id="laocai" group-title="📡BÁO và PTTH Địa phương" tvg-logo="https://raw.githubusercontent.com/thanhthovn/iOSPremium/refs/heads/logo/laocai.png", THLC | Báo và PTTH Lào Cai
-https://ec04-pop1-hlc.tv360.vn/bpk-token/unwwcgai5birqjj4pge2m3lbdcrw2yiy/bpk-tv/385/output/385-audio_198800_eng_iv_2=196800-video_iv_2=1067600.m3u8
+https://fo-hlc.tv360.vn/bpk-tv/385/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTY4MjY5MDAsInVyaSI6Ii9icGstdHYvMzg1L291dHB1dC9pbmRleC5tM3U4In0.ReHxr8o8-xy_i_xCIo6uIpthpPu9ZfWJeFSg50naVcw&minrate=0&maxrate=12000000&uid=113.183.231.86
 
 #EXTINF:-1 tvg-id="tuyenquang" group-title="📡BÁO và PTTH Địa phương" tvg-logo="https://raw.githubusercontent.com/thanhthovn/iOSPremium/refs/heads/logo/tuyenquang.png", TTV | Báo và PTTH Tuyên Quang
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0
@@ -235,10 +235,10 @@ https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vietnamtoday/playlist_720p.m3u8
 https://fo-hlc.tv360.vn/bpk-tv/419/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTY4MjYwOTMsInVyaSI6Ii9icGstdHYvNDE5L291dHB1dC9pbmRleC5tM3U4In0.t0vNwkcd3aITzyU2Oql31Vhva8j5j8vi1bPKQPmIzGQ&minrate=0&maxrate=12000000&uid=113.183.231.86
 #EXTINF:-1 tvg-id="htvcthuanviet" group-title="🛰️HTVC" tvg-logo="https://raw.githubusercontent.com/thanhthovn/iOSPremium/refs/heads/logo/thuanviet.png", HTVC Thuần Việt
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Safari/537.36 Edg/113.0.1774.57
-https://ec04-pop1-hlc.tv360.vn/bpk-token/urqg2hqp4vor4irrowh2gydnd2sga3i6/bpk-tv/160/output/160-audio_214835_und_iv_2=214800-video_iv_2=1064800.m3u8
+https://fo-hlc.tv360.vn/bpk-tv/160/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTY4MjY5MDksInVyaSI6Ii9icGstdHYvMTYwL291dHB1dC9pbmRleC5tM3U4In0.OHaZ-cToxhN4ooW27bRcjdHeKy3HhaiAtsucd8Vbun0&minrate=0&maxrate=12000000&uid=113.183.231.86
 #EXTINF:-1 tvg-id="htvcgiadinhhd" group-title="🛰️HTVC" tvg-logo="https://img-zlr1.tv360.vn/image1/2020_09_23/160082347056/e8ce9503d96a_480_270.png", HTVC Gia đình HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Safari/537.36 Edg/113.0.1774.57
-https://ec03-pop1-hlc.tv360.vn/bpk-token/oenjmyw2t6tgf52lr3zxsguwmjyrvftc/bpk-tv/398/output/398-audio_208000_eng_iv_6=206000-video_iv_6=1067600.m3u8
+https://rr1-ateme.tv360.vn/live/eds/398/HLS_Clean_MHL_2s/index.m3u8?cdntoken=eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJwYXRoIjoiL2xpdmUvZWRzLzM5OC9ITFNfQ2xlYW5fTUhMXzJzLyIsImV4cCI6MTc5NjgyNjkxNX0.2X-LVqkuLAUadpHovRX_O7PitMUXN3QA6qSNZM7nlvXJhxAl5jPgbCXVTF_Au4EyM97X9EFR2TZLNQUYYVWM6Q&screen=MHL&uid=113.183.231.86
 #EXTINF:-1 tvg-id="htvcphunuhd" group-title="🛰️HTVC" tvg-logo="https://raw.githubusercontent.com/thanhthovn/iOSPremium/refs/heads/logo/htvcphunu.png", HTVC Phụ nữ HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Safari/537.36 Edg/113.0.1774.57
 https://fo-hlc.tv360.vn/bpk-tv/420/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTY4MjYxMTQsInVyaSI6Ii9icGstdHYvNDIwL291dHB1dC9pbmRleC5tM3U4In0.iaA8bv0VzV6hqrxSClKxuLi5UlPgn-S5brLd9x3zhO4&minrate=0&maxrate=12000000&uid=113.183.231.86
