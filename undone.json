@@ -1,8 +1,8 @@
 {
-  "last_push_at": "10\/12\/2026 · 11:59:36",
+  "last_push_at": "10\/12\/2026 · 12:56:10",
   "timezone": "Asia\/Ho_Chi_Minh (UTC+07:00)",
-  "undone_count": 11,
-  "channels": [
+  "undone_count": 12,
+  "channels-in": [
     "40. ĐN3 NRTV | Báo và PTTH TP Đồng Nai",
     "56. ATV3 | Báo và PTTH An Giang",
     "84. SCTV1",
@@ -12,7 +12,10 @@
     "100. SCTV21 - Việt Nam Ký Ức",
     "102. SCTV17",
     "103. SCTV22",
-    "104. SCTV15",
-    "?. 🔴LIVE STREAM ⚽"
+    "104. SCTV15"
+  ],
+  "channels-out": [
+    "On Golf | VTVcab 23",
+    "🔴LAST STREAMS ⚽"
   ]
 }
