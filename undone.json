@@ -1,19 +1,14 @@
 {
-  "last_push_at": "11\/12\/2026 · 13:07:16",
+  "last_push_at": "11\/12\/2026 · 13:36:52",
   "timezone": "Asia\/Ho_Chi_Minh (UTC+07:00)",
-  "undone_count": 10,
+  "undone_count": 5,
   "channels-in": [
-    "84. SCTV1",
-    "87. SCTV5",
-    "90. SCTV8",
-    "92. SCTV10",
-    "100. SCTV21 - Việt Nam Ký Ức",
     "102. SCTV17",
     "103. SCTV22",
-    "104. SCTV15"
+    "104. SCTV15",
+    "120. On Golf | VTVcab 23"
   ],
   "channels-out": [
-    "On Golf | VTVcab 23",
     "🔴LAST STREAMS ⚽"
   ]
 }
