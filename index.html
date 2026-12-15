@@ -656,7 +656,7 @@
             let cls = "q-sd";
             if (h >= 2160) { label = `4K UHD · ${h}p`; cls = "q-uhd"; }
             else if (h >= 1440) { label = `2K QHD · ${h}p`; cls = "q-uhd"; }
-            else if (h >= 1080) { label = `FHD · ${h}p`; cls = "q-fhd"; }
+            else if (h >= 1080) { label = `Full HD · ${h}p`; cls = "q-fhd"; }
             else if (h >= 720) { label = `HD · ${h}p`; cls = "q-hd"; }
             else if (h >= 480) { label = `SD · ${h}p`; cls = "q-sd"; }
             else if (h > 0) { label = `${h}p`; cls = "q-sd"; }
@@ -944,7 +944,7 @@
                 if (playLast) {
                     playChannelByIndex(channels.length - 1, true, false);
                 } else {
-                    let defaultIndex = channels.findIndex(ch => ch.name.toUpperCase().includes("VTV6"));
+                    let defaultIndex = channels.findIndex(ch => ch.name.toUpperCase().includes("VTV3"));
                     if (defaultIndex === -1) defaultIndex = 0;
                     playChannelByIndex(defaultIndex, false, true);
                 }
