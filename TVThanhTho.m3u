@@ -115,7 +115,7 @@ https://rr1-ateme.tv360.vn/live/eds/317/HLS_Clean_MHL_2s/317.m3u8?cdntoken=eyJhb
 #EXTINF:-1 tvg-id="dongnai1" group-title="📡BÁO và PTTH Địa phương" tvg-logo="https://raw.githubusercontent.com/thanhthovn/iOSPremium/refs/heads/logo/dongnai1.png", ĐN1 NRTV HD | Báo và PTTH TP Đồng Nai
 https://rr1-ateme.tv360.vn/live/eds/371/HLS_Clean_MHL_2s/index.m3u8?cdntoken=eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJwYXRoIjoiL2xpdmUvZWRzLzM3MS9ITFNfQ2xlYW5fTUhMXzJzLyIsImV4cCI6MTc5NzUxMDU0M30.iW7ectYrtYrp-53TZhSwtFEfcnp3G6Qa8hWiz8Nv1G32_ZDtmT4mL1LFQ-L0l-FUr6P695xt9pO5cOUmP1DQvQ&screen=MHL&uid=96998507
 #EXTINF:-1 tvg-id="dongnai2" group-title="📡BÁO và PTTH Địa phương" tvg-logo="https://raw.githubusercontent.com/thanhthovn/iOSPremium/refs/heads/logo/dongnai2.png", ĐN2 NRTV HD | Báo và PTTH TP Đồng Nai
-https://rr1-ateme.tv360.vn/live/eds/286/HLS_Clean_MHL_6s/index.m3u8?cdntoken=eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJwYXRoIjoiL2xpdmUvZWRzLzI4Ni9ITFNfQ2xlYW5fTUhMXzZzLyIsImV4cCI6MTc5NzUxMTc1Mn0.OiF6vT4UmnSny1ZBzWLm2yoGvoiJx3A0YUHzc3X2MXJ8Qm4B_0DG2tT59-8snC2dt_CK5dHyeslhKJ9XE2sK7A&screen=MHL&uid=113.183.231.86
+https://vips-livecdn.fptplay.net/Mzk3MTY5MDR8ZG9uZ25haTJoZF92aGxzLnNtaWx8dm5wdHwxNzk3NTU2ODIzfDExMy4xODMuMjMxLjg2fDU5YTNkNDUxODIwNWNhZmFjYjE4YTIxMGY0Zjk1NjFl/epzlocal/dongnai2hd_vhls.smil/playlist.m3u8
 
 #EXTINF:-1 tvg-id="hue" group-title="📡BÁO và PTTH Địa phương" tvg-logo="https://i.imgur.com/q5MBibm.png", HUE TV | Báo và PTTH TP Huế
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0
@@ -124,22 +124,22 @@ https://pop15-ec3-ateme.tv360.vn/tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleH
 #EXTINF:-1 tvg-id="danang1" group-title="📡BÁO và PTTH Địa phương" tvg-logo="https://raw.githubusercontent.com/thanhthovn/iOSPremium/refs/heads/logo/danang1.png", ĐNRT1 | Báo và PTTH TP Đà Nẵng
 https://fo-hlc.tv360.vn/bpk-tv/436/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTc1MTA1NTUsInVyaSI6Ii9icGstdHYvNDM2L291dHB1dC9pbmRleC5tM3U4In0.3F0jUZ_r16zt1df_BMeoAuhcOnbvnHOaQk0pNLKdNdo&minrate=0&maxrate=12000000&uid=96998507
 #EXTINF:-1 tvg-id="danang2" group-title="📡BÁO và PTTH Địa phương" tvg-logo="https://raw.githubusercontent.com/thanhthovn/iOSPremium/refs/heads/logo/danang2.png", ĐNRT2 | Báo và PTTH TP Đà Nẵng
-https://fo-hlc.tv360.vn/bpk-tv/377/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTc1MTE3NjEsInVyaSI6Ii9icGstdHYvMzc3L291dHB1dC9pbmRleC5tM3U4In0.ulqjgcocXyMeRuTcmKKqV08vqB1VsIFpMulxqSmXs9M&minrate=0&maxrate=12000000&uid=113.183.231.86
+https://vips-livecdn.fptplay.net/Mzk3MTY5MDR8ZGFuYW5nMmhkX3ZobHMuc21pbHx2bnB0fDE3OTc1NTY5MjJ8MTEzLjE4My4yMzEuODZ8Yzc3YWNhYjE5MzQ2Y2E0ZTg1ZGU5ZTIzMzQ1NTAzZjE/epzlocal/danang2hd_vhls.smil/playlist.m3u8
 
 #EXTINF:-1 tvg-id="caobang" group-title="📡BÁO và PTTH Địa phương" tvg-logo="https://raw.githubusercontent.com/thanhthovn/iOSPremium/refs/heads/logo/caobang.png", CRTV HD | Báo và PTTH Cao Bằng
 https://rr1-ateme.tv360.vn/live/eds/364/HLS_Clean_MHL_2s/index.m3u8?cdntoken=eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJwYXRoIjoiL2xpdmUvZWRzLzM2NC9ITFNfQ2xlYW5fTUhMXzJzLyIsImV4cCI6MTc5NzUxMTc3MH0.vROA77PAM4yBUn0gQqjHNXxGJ3RG9Qk9mR_Zy6v3L37nJQOVzV2IzjLZtCWdxhqumhhQKEgWSjsGwenhC9E_3A&screen=MHL&uid=113.183.231.86
 
 #EXTINF:-1 tvg-id="hatinh" group-title="📡BÁO và PTTH Địa phương" tvg-logo="https://raw.githubusercontent.com/thanhthovn/iOSPremium/refs/heads/logo/hatinh.png", BHTTV | Báo và PTTH Hà Tĩnh
-https://fo-hlc.tv360.vn/bpk-tv/365/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTc1MTE3ODIsInVyaSI6Ii9icGstdHYvMzY1L291dHB1dC9pbmRleC5tM3U4In0.I5LaOsKgftC2OLPtA9CNHkfmo1U64ep9FPWaM3ghIqM&minrate=0&maxrate=12000000&uid=113.183.231.86
+https://vips-livecdn.fptplay.net/Mzk3MTY5MDR8aGF0aW5oaGRfdmhscy5zbWlsfHZucHR8MTc5NzU1Njk2OHwxMTMuMTgzLjIzMS44NnxhMmJmZTAwMzljZDE3YzVhZTg0NzcyMzgwYTg2ZTBhZg/fnxlocal/hatinhhd_vhls.smil/playlist.m3u8
 
 #EXTINF:-1 tvg-id="nghean" group-title="📡BÁO và PTTH Địa phương" tvg-logo="https://raw.githubusercontent.com/thanhthovn/iOSPremium/refs/heads/logo/nghean.png", NTV | Báo và PTTH Nghệ An
-https://fo-hlc.tv360.vn/bpk-tv/437/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTc1MTA1NzksInVyaSI6Ii9icGstdHYvNDM3L291dHB1dC9pbmRleC5tM3U4In0.MPydKEKiMeYsIwFaSADHcYhB8oTkTvuIZCo2s_2B1zA&minrate=0&maxrate=12000000&uid=96998507
+https://vips-livecdn.fptplay.net/Mzk3MTY5MDR8bmdoZWFuaGRfdmhscy5zbWlsfHZucHR8MTc5NzU1Njk4OXwxMTMuMTgzLjIzMS44NnwwMTMzMjk5YmNjMTRjZGE0YWU5MTM4MzU2MzFiNGNhYg/fnxlocal/ngheanhd_vhls.smil/playlist.m3u8
 
 #EXTINF:-1 tvg-id="thanhhoa" group-title="📡BÁO và PTTH Địa phương" tvg-logo="https://raw.githubusercontent.com/thanhthovn/iOSPremium/refs/heads/logo/thanhhoa.png", TTV HD | Báo và PTTH Thanh Hóa
 https://fo-hlc.tv360.vn/bpk-tv/383/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTc1MTA1ODgsInVyaSI6Ii9icGstdHYvMzgzL291dHB1dC9pbmRleC5tM3U4In0.zi3ictlah4mINrVfc7m2xfSr5M8UUsz6cCO2vwJANnQ&minrate=0&maxrate=12000000&uid=96998507
 
 #EXTINF:-1 tvg-id="quangninh1" group-title="📡BÁO và PTTH Địa phương" tvg-logo="https://raw.githubusercontent.com/thanhthovn/iOSPremium/refs/heads/logo/quangninh1.png", QTV1 HD | Báo và PTTH Quảng Ninh
-https://fo-hlc.tv360.vn/bpk-tv/389/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTc1MTA1OTcsInVyaSI6Ii9icGstdHYvMzg5L291dHB1dC9pbmRleC5tM3U4In0.k7is2hzFOkEipSCzfouOiSl_B_zcqvO465dJz4iMLJU&minrate=0&maxrate=12000000&uid=96998507
+https://vips-livecdn.fptplay.net/Mzk3MTY5MDR8cXVhbmduaW5oMV92aGxzLnNtaWx8dm5wdHwxNzk3NTU3MDUxfDExMy4xODMuMjMxLjg2fGI3ZDFkZDU0ZmIwMzVmZjc4YjY2YjBhM2Q2MWFjZWQ5/fnxlocal/quangninh1_vhls.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="quangninh3" group-title="📡BÁO và PTTH Địa phương" tvg-logo="https://raw.githubusercontent.com/thanhthovn/iOSPremium/refs/heads/logo/quangninh3.png", QTV3 HD | Báo và PTTH Quảng Ninh
 https://fo-hlc.tv360.vn/bpk-tv/390/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTc1MTE3ODgsInVyaSI6Ii9icGstdHYvMzkwL291dHB1dC9pbmRleC5tM3U4In0.858CK3CiVXFUiFmWKTJtkE4sEiCb2QskFMg_ZsjfXfs&minrate=0&maxrate=12000000&uid=113.183.231.86
 
@@ -148,13 +148,13 @@ https://rr1-ateme.tv360.vn/live/eds/321/HLS_Clean_MHL_2s/321.m3u8?cdntoken=eyJhb
 
 #EXTINF:-1 tvg-id="sonla" group-title="📡BÁO và PTTH Địa phương" tvg-logo="https://raw.githubusercontent.com/thanhthovn/iOSPremium/refs/heads/logo/sonla.png", STV HD | Báo và PTTH Sơn La
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Safari/537.36 Edg/113.0.1774.57
-https://fo-hlc.tv360.vn/bpk-tv/444/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTc1MTE4MDYsInVyaSI6Ii9icGstdHYvNDQ0L291dHB1dC9pbmRleC5tM3U4In0.9wbcvXSrve5wQYKOdz01vOy2t-aspC0MGY8J13cM1DM&minrate=0&maxrate=12000000&uid=113.183.231.86
+https://vips-livecdn.fptplay.net/Mzk3MTY5MDR8c29ubGFfdmhscy5zbWlsfHZucHR8MTc5NzU1NzE1MnwxMTMuMTgzLjIzMS44NnxjZGI5NDMyNGIwNWJjN2YxMzUxYjA3MWM1Mjk5Y2MyNw/fnxlocal/sonla_vhls.smil/playlist.m3u8
 
 #EXTINF:-1 tvg-id="dienbien" group-title="📡BÁO và PTTH Địa phương" tvg-logo="https://raw.githubusercontent.com/thanhthovn/iOSPremium/refs/heads/logo/dienbienphu.png", ĐTV HD | Báo và PTTH Điện Biên Phủ
 https://fo-hlc.tv360.vn/bpk-tv/395/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTc1MTA2MDYsInVyaSI6Ii9icGstdHYvMzk1L291dHB1dC9pbmRleC5tM3U4In0.UCS4FmpPKRnum12uXvJndYNuUbzZ0pdt0QcOcGtwJB4&minrate=0&maxrate=12000000&uid=96998507
 
 #EXTINF:-1 tvg-id="laichau" group-title="📡BÁO và PTTH Địa phương" tvg-logo="https://raw.githubusercontent.com/thanhthovn/iOSPremium/refs/heads/logo/laichau.png", LTV | Báo và PTTH Lai Châu
-https://fo-hlc.tv360.vn/bpk-tv/374/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTc1MTA2MTUsInVyaSI6Ii9icGstdHYvMzc0L291dHB1dC9pbmRleC5tM3U4In0.n07MROqzxCLD8WZxvKuMD25ehQb-7JlAWri1tZsGW3k&minrate=0&maxrate=12000000&uid=96998507
+https://vips-livecdn.fptplay.net/Mzk3MTY5MDR8bGFpY2hhdV92aGxzLnNtaWx8dm5wdHwxNzk3NTU3MjE0fDExMy4xODMuMjMxLjg2fDMzM2VkNzQxYjJkODY1NGVhMzFmNmNkYWQyNTg0NTA5/fnxlocal/laichau_vhls.smil/playlist.m3u8
 
 #EXTINF:-1 tvg-id="angiang1" group-title="📡BÁO và PTTH Địa phương" tvg-logo="https://raw.githubusercontent.com/thanhthovn/iOSPremium/refs/heads/logo/angiang1.png", ATV1 | Báo và PTTH An Giang
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Safari/537.36 Edg/113.0.1774.57
@@ -170,7 +170,7 @@ https://tv.angiangtv.vn/live/kgtv1/kgtv1.m3u8
 https://rr1-ateme.tv360.vn/live/eds/314/HLS_Clean_MHL_2s/index.m3u8?cdntoken=eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJwYXRoIjoiL2xpdmUvZWRzLzMxNC9ITFNfQ2xlYW5fTUhMXzJzLyIsImV4cCI6MTc5NzUxMDYzOX0.OGsmysSM6cb1b67Oom6qU5f9Pl_rQWQ7SW34tZHSN9CUQG1jqviSzErNCujGNSjPwP9ksZTOR2jbO0UI1VNBTQ&screen=MHL&uid=96998507
 
 #EXTINF:-1 tvg-id="dongthap1" group-title="📡BÁO và PTTH Địa phương" tvg-logo="https://raw.githubusercontent.com/thanhthovn/iOSPremium/refs/heads/logo/dongthap1.png", THĐT1 HD | Báo và PTTH Đồng Tháp
-https://fo-hlc.tv360.vn/bpk-tv/372/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTc1MTA2NDgsInVyaSI6Ii9icGstdHYvMzcyL291dHB1dC9pbmRleC5tM3U4In0.B8W6lP_nkrJl0R3wk-ImwpVplnt6kLOm75Ds-9oqRI4&minrate=0&maxrate=12000000&uid=96998507
+https://live.fptplay53.net/epzhd2/dongthap01_vhls.smil/playlist.m3u8?sign=1797557334-MDk2OTM1NTI-0-cba66d8dc84aeb5ed85697bda04500b4
 #EXTINF:-1 tvg-id="dongthap2" group-title="📡BÁO và PTTH Địa phương" tvg-logo="https://raw.githubusercontent.com/thanhthovn/iOSPremium/refs/heads/logo/dongthap2.png", Miền tây THĐT2 | Báo và PTTH Đồng Tháp
 https://fo-hlc.tv360.vn/bpk-tv/363/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTc1MTM0MDgsInVyaSI6Ii9icGstdHYvMzYzL291dHB1dC9pbmRleC5tM3U4In0.GN6rSAVGSlt2ORSX1wvTjlnbauDodxP7ldNVGaXv0NM&minrate=0&maxrate=12000000&uid=113.183.231.86
 
@@ -178,7 +178,7 @@ https://fo-hlc.tv360.vn/bpk-tv/363/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsIn
 https://fo-hlc.tv360.vn/bpk-tv/430/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTc1MTA2NTcsInVyaSI6Ii9icGstdHYvNDMwL291dHB1dC9pbmRleC5tM3U4In0.EI0he91wvxKmjw0nN_s7iW-h4lmca8zkM2JTNX6oCiQ&minrate=0&maxrate=12000000&uid=96998507
 
 #EXTINF:-1 tvg-id="daklak" group-title="📡BÁO và PTTH Địa phương" tvg-logo="https://raw.githubusercontent.com/thanhthovn/iOSPremium/refs/heads/logo/daklak.png", DRT HD | Báo và PTTH Đắk Lắk
-https://fo-hlc.tv360.vn/bpk-tv/273/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTc1MTI3OTYsInVyaSI6Ii9icGstdHYvMjczL291dHB1dC9pbmRleC5tM3U4In0.rTu6znmLyPeNd_OprV7DQsbdmTRqEyD_PJDjoh7mJ0U&minrate=0&maxrate=12000000&uid=113.183.231.86
+https://vips-livecdn.fptplay.net/Mzk3MTY5MDR8ZGFrbGFrX3ZobHMuc21pbHx2bnB0fDE3OTc1NTc0MTF8MTEzLjE4My4yMzEuODZ8ZGIxZDdiOWMwOTk2MDNlOWQ0MWEyYzFkNjgwNzMzMmI/epzlocal/daklak_vhls.smil/playlist.m3u8
 
 #EXTINF:-1 tvg-id="khanhhoa" group-title="📡BÁO và PTTH Địa phương" tvg-logo="https://raw.githubusercontent.com/thanhthovn/iOSPremium/refs/heads/logo/khanhhoa.png", KTV HD | Báo và PTTH Khánh Hòa
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0
@@ -193,7 +193,7 @@ https://rr1-ateme.tv360.vn/live/eds/319/HLS_Clean_MHL_2s/319.m3u8?cdntoken=eyJhb
 https://lsm-g12.tv360.vn:18443/259.m3u8?AdaptiveType=HLS&VOD_RequestID=jKQSNY7t2gBBBDpQnm9ycYEZmIkztQgIDouHhU4EV5T6kVTyu7+3FSCr8mz3yeEmu1rL8u/+ygXP+AnApBQUROW5NicGxPv3JjRsI8vqyVEbSegirJW8HzsDBirt4k/hbW5cN5ccl4y9qxG2asp76dh6nKPr3b5blaB5VJumzu1n0mylGPKKuxweguTKHjOVbBXDUWDf/zbytWehQt6jbA==&uid=113.183.231.86
 
 #EXTINF:-1 tvg-id="quangngai" group-title="📡BÁO và PTTH Địa phương" tvg-logo="https://raw.githubusercontent.com/thanhthovn/iOSPremium/refs/heads/logo/quangngai1.png", QNgTV1 | Báo và PTTH Quảng Ngãi
-https://fo-hlc.tv360.vn/bpk-tv/366/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTc1MTM0MTQsInVyaSI6Ii9icGstdHYvMzY2L291dHB1dC9pbmRleC5tM3U4In0.mCt5cWfejZslvMFA7JgsJCw8TXP2y4Ri8T8nIFquwPk&minrate=0&maxrate=12000000&uid=113.183.231.86
+https://vips-livecdn.fptplay.net/Mzk3MTY5MDR8cXVhbmduZ2FpdHYxX3ZobHMuc21pbHx2bnB0fDE3OTc1NTc1MTl8MTEzLjE4My4yMzEuODZ8MTJjNmRkOTFhYjU5Y2ZmMGM2MGY3OTU4NWNkNzdlYTg/epzlocal/quangngaitv1_vhls.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="quangngai2" group-title="📡BÁO và PTTH Địa phương" tvg-logo="https://raw.githubusercontent.com/thanhthovn/iOSPremium/refs/heads/logo/quangngai2.png", QNgTV2 | Báo và PTTH Quảng Ngãi
 https://vtvgolive-o9o9o9o9o9o9ost_2.m3u8
 
